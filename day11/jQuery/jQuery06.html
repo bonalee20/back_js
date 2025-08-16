@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery</title>
+</head>
+<body>
+  <ul >
+    <li>C언어</li>
+    <li>파이썬</li>
+    <li>자바</li>
+  </ul>
+  <button>버튼</button>
+</body>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+  const $button = $("button")
+  const $ul = $("ul")
+
+  $button.on ("click",() => {
+    //$ul.hide(5000)
+    //$ul.show(5000)         두 개 합친 게 토글이다.
+    //$ul.toggle(5000)
+    //$ul.fadeToggle(700)  
+    $ul.slideToggle(90)
+
+  })
+
+</script>
+</html>
+

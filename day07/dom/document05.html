@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>객체를 동적으로 생성, 삽입, 삭제</title>
+</head>
+<body>
+  <div id="wrap">
+    <p>DOM 트리에 동적으로 객체를 삽입할 수 있다.</p>
+    <p>
+      <!-- document의 메서드 -->
+      createElement("태그명"), appendElement("태그 객체"),
+      removeChild("태그 객체")
+    </p>
+    <p>
+      위 3개의 메서드를 이용해서 새로운 객체를 생성, 삽입, 삭제한다.
+    </p>
+    <a href="javascript:createDIV()">DIV 생성하기 버튼</a>
+  </div>
+</body>
+<script>
+  // 0 ~ 1 
+  // Math.random()
+  const wrap = document.querySelector("#wrap")
+
+  globalThis.number = 0;
+  function createDIV(){
+
+    const colors = new Array(
+      "yellow",
+      "red",
+      "blue",
+      "green",
+      "skyblue",
+      "orange",
+      "pink"
+    )
+
+    // Math.ceil(): 올림
+    // Math.floor(): 내림
+    const i = Math.floor(Math.random() * colors.length)
+    const div = document.createElement("div")
+    globalThis.number++
+    div.innerText = number
+    div.style.backgroundColor = colors[i]
+    wrap.appendChild(div)
+    // 만들어진 div태그의 색상, 글자도 추가
+
+    div.onclick = function(){
+      this.parentElement.removeChild(this)
+    }
+  }
+
+
+</script>
+</html>

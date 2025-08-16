@@ -1,0 +1,44 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>클래스를 이용한 선택</title>
+</head>
+<body>
+  <div>
+    <h1>클래스 이름을 이용한 선택</h1>
+    <ul>
+      <li class="item odd">첫 번째 아이템이에요.</li>
+      <li class="item even">두 번째 아이템이에요.</li>
+      <li class="item odd">세 번째 아이템이에요.</li>
+      <li class="item even">네 번째 아이템이에요.</li>
+      <li class="item odd" style="font-size: 20px;">다섯 번째 아이템이에요.</li>
+    </ul>
+  </div>
+</body>
+<script>
+  // 프로토타입
+  HTMLCollection.prototype.forEach = Array.prototype.forEach;
+  
+  const list = document.getElementsByClassName("item")
+  console.log(list)
+
+  // 짝수는 글자색을 녹색, 홀수는 글자색을 핑크색으로 변경
+  const colors = {
+    'even' : 'green',
+    'odd' : 'pink'
+  }
+
+  list.forEach((li, i) => {
+    li.style.color = colors[li.classList[1]]
+
+    // 컬러변경
+    // console.log(li)
+    // let color = i % 2 == 0 ? "green" : "pink"
+    // let color = li.classList[1] === "odd" ? "pink" : "green";
+    // li.style.color = color
+    // li.style.fontSize = "20px"
+  })
+</script>
+</html>

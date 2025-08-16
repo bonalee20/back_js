@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 선택자를 이용한 선택</title>
+</head>
+<body>
+  <div>
+    <h1>CSS 선택자를 이용한 선택</h1>
+    <p id="title">첫 번째 단락이에요!</p>
+    <ul>
+      <li class="odd">마라탕</li>
+      <li class="even">냉삼</li>
+      <li class="odd">막창</li>
+      <li class="even">치킨</li>
+      <li class="odd">피자</li>
+    </ul>
+  </div>
+</body>
+<script>
+  const title = document.querySelector("#title")
+  const list = document.querySelectorAll("li")
+
+  console.log(list)
+  console.log(title)
+  console.log(title.innerHTML)
+  console.log(title.innerText)
+
+  title.innerHTML = "<marquee>오늘도 마라탕 화이팅!</marquee>"
+  title.innerText = "<marquee>오늘도 마라탕 화이팅!</marquee>"
+
+  // 시작!
+  // 1. 모든 li태그를 가져와서,
+  // text를 출력한 후 만약 냉삼이라면 냉동삼겹살로 변경 후 출력하기
+  NodeList.prototype.map = Array.prototype.map;
+
+  // .map으로 들고와서 li의 innerText가 "냉삼"과 같은 것이 있다면 ? 뒤에 true값으로 바꾸고
+  // 아니라면 : 뒤에 false 값으로 바꾼다
+  list
+    .map((li) => li.innerText === "냉삼" ? "냉동삼겹살" : li.innerText)
+    .forEach((text) => console.log(text))
+
+  // 2. 홀수의 글자 크기는 22px로, 짝수의 글자 크기는 14px로 변경하기
+  list.forEach((li) => {
+    const fontSize = li.className.includes("even") ? "14px" : "22px"
+    li.style.fontSize = fontSize;
+  })
+
+</script>
+</html>

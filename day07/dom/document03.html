@@ -1,0 +1,27 @@
+<<!-- const를 쓰는 이유는 객체이기 때문에 변화면 안 된다. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>아이디를 이용한 선택</title>
+</head>
+<body>
+  <div>
+    <h1>아이디를 이용한 선택</h1>
+    <div id="odd">첫 번째 DIV입니다.</div>
+    <div>두 번째 DIV입니다.</div>
+    <div>세 번째 DIV입니다.</div>
+  </div>
+</body>
+<script>
+  console.log(document.getElementById("odd"))
+  const id = document.getElementById("odd")
+  const nextDiv = id.nextElementSibling
+  // 두 번째 div의 컬러를 red 변경
+  // 시작
+
+  nextDiv.style.color = "red"
+
+</script>
+</html>

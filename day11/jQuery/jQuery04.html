@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery 기초4</title>
+</head>
+<body>
+  <input type="text" name="name" placeholder="이름을 입력하세요" >
+  <p id = "name"></p>
+</body>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+  const $input = $("input[name = 'name']")
+  const $p = $("#name")
+  //keyup, keydown,change
+  $input.on("keydown", (e) =>{
+    $p.text(e.target.value)
+  })
+</script>
+</html>

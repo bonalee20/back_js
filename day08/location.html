@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button id="location" type="button">브라우저 이동</button>
+  <button id="open" type="button">새탭</button>
+</body>
+<script>
+  document.querySelector("#location").addEventListener("click", () => {
+    window.location.href = 'https://www.naver.com/'
+  })
+
+  document.querySelector("#open").addEventListener("click", () => {
+  window.open('https://www.naver.com/', '_blank')
+  })
+  
+
+</script>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>첨부파일 썸네일 변경</title>
+  <style>
+    div.wrap{
+      width: 90px;
+      height: 90px;
+      border: solid 1 px black;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    div.image{
+      cursor: pointer;
+      background-size: 100% 100%;
+      background-image: url(../day08/images/3669479_add_ic_icon.png);
+      background-repeat: no-repeat;
+      background-position: center;
+      width: 90px;
+      height: 90px;
+    }
+
+    div.cancel{
+       cursor: pointer;
+      background-size: 100% 100%;
+      background-image: url(../day08/images/cancel.png);
+      background-repeat: no-repeat;
+      background-position: center;
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      top: 6px;
+      right: 6px;
+      display: none;
+    }
+    #attach{
+      display: none;
+    }
+
+
+  </style>
+</head>
+<body>
+  <form>
+    <div class ="wrap">
+      <label for ="attach">
+        <div class="image"></div>
+     </label>
+      <div class="cancel"></div>
+      <input type="file" id = "attach">
+    </div>
+    
+  </form>
+</body>
+<script src="../day08/script/event07.js"></script>
+</html>

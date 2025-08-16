@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery 기초3</title>
+</head>
+<body>
+  <form>
+    <div><input type="checkbox" name="all" class="all"><label>전체 동의</label></div>
+    <div><input type="checkbox" name="term1" class="term"><label>서비스 이용약관 동의</label></div>
+    <div><input type="checkbox" name="term2" class="term"><label>광고 수신 동의</label></div>
+    <div><input type="checkbox" name="term3" class="term"><label>개인 정보 이용약관 동의</label></div>
+  </form>
+</body>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+  const $all = $(".all")
+  const $terms = $(".terms") 
+  console.log($all)
+  console.log($terms)
+  //.on(): addEventListener
+  $all.on("click",(e) =>{
+    $terms.attr("checked",e.target.checked)
+  })
+  $terms.on("click", (e) =>{
+    $all.prop("checked", $terms.filter(:checked).length ===3)
+  })
+</script>
+</html>
